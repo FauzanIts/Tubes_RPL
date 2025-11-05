@@ -1,0 +1,33 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model ATM {
+  id          Int        @id @default(autoincrement())
+  name        String
+  bank        String
+  address     String
+  latitude    Float
+  longitude   Float
+  services    String     // disimpan "TARIK_TUNAI,SETOR_TUNAI" dll
+  is24h       Boolean    @default(false)
+  status      String     @default("AKTIF")       // AKTIF | GANGGUAN | UANG_HABIS
+  cashStatus  String     @default("UNKNOWN")     // PENUH | MENIPIS | KOSONG | UNKNOWN
+  reports     Report[]
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+}
+
+model Report {
+  id          Int       @id @default(autoincrement())
+  atm         ATM       @relation(fields: [atmId], references: [id])
+  atmId       Int
+  description String
+  status      String    @default("DILAPORKAN")   // DILAPORKAN | DIPROSES | SELESAI
+  createdAt   DateTime  @default(now())
+}

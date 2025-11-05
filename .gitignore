@@ -1,0 +1,23 @@
+# === BACKEND & FRONTEND NODE ===
+backend/node_modules
+frontend/node_modules
+
+# === ENV (JANGAN DI-PUSH) ===
+backend/.env
+frontend/.env
+backend/.env.local
+frontend/.env.local
+
+# === BUILD OUTPUT ===
+frontend/dist
+backend/dist
+
+# === LOG ===
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# === OS / EDITOR ===
+.DS_Store
+Thumbs.db
+.vscode/

@@ -1,0 +1,31 @@
+-- CreateTable
+CREATE TABLE `ATM` (
+    `id` INTEGER NOT NULL AUTO_INCREMENT,
+    `name` VARCHAR(191) NOT NULL,
+    `bank` VARCHAR(191) NOT NULL,
+    `address` VARCHAR(191) NOT NULL,
+    `latitude` DOUBLE NOT NULL,
+    `longitude` DOUBLE NOT NULL,
+    `services` VARCHAR(191) NOT NULL,
+    `is24h` BOOLEAN NOT NULL DEFAULT false,
+    `status` VARCHAR(191) NOT NULL DEFAULT 'AKTIF',
+    `cashStatus` VARCHAR(191) NOT NULL DEFAULT 'UNKNOWN',
+    `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    `updatedAt` DATETIME(3) NOT NULL,
+
+    PRIMARY KEY (`id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+-- CreateTable
+CREATE TABLE `Report` (
+    `id` INTEGER NOT NULL AUTO_INCREMENT,
+    `atmId` INTEGER NOT NULL,
+    `description` VARCHAR(191) NOT NULL,
+    `status` VARCHAR(191) NOT NULL DEFAULT 'DILAPORKAN',
+    `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+
+    PRIMARY KEY (`id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+-- AddForeignKey
+ALTER TABLE `Report` ADD CONSTRAINT `Report_atmId_fkey` FOREIGN KEY (`atmId`) REFERENCES `ATM`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
